@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-gradient-to-br from-black to-[rgba(8,10,15,1)];
+}
+
+@theme {
+  --color-green-400: #00ffa2;
+  --color-green-500: #10b981;
+  --color-green-600: #03150f;
+  --color-green-700: #03150f;
+  --color-green-800: #0e9568;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+}
+
+.bg-gradient {
+  @apply bg-gradient-to-br from-green-600 to-gray-900;
+}
+
+.my-shadow {
+  @apply shadow-green-500/40 
+         transform transition-all duration-300
+         hover:shadow-xl hover:-translate-y-1;
+}
+
+@layer utilities {
+  .animate-shine {
+    animation: shine 2s infinite;
+  }
+
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes shine {
+    0% {
+      background-position: -200%;
+    }
+    50% {
+      background-position: 200%;
+    }
+    100% {
+      background-position: -200%;
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+}
